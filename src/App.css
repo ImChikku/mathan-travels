@@ -1,0 +1,36 @@
+.app {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Ensure the header stays on top */
+.header {
+  z-index: 1000;
+}
+
+/* Ensure the bottom nav stays on top */
+.bottom-nav {
+  z-index: 1000;
+}
+
+/* Reset some default styles */
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none; /* Prevent bounce effects */
+  height: 100%;
+  width: 100%;
+  position: fixed;
+  touch-action: pan-x pinch-zoom; /* Only allow horizontal touch scrolling */
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}

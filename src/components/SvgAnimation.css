@@ -1,0 +1,34 @@
+.svg-stage {
+  width: 80%;
+  max-width: 900px;
+  margin: 1.2rem auto;
+  overflow: visible;
+  display: block;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 1;               /* force visible for debugging */
+  transition: opacity .32s, transform .32s;
+  background: transparent;
+}
+
+/* ensure inline svg scales */
+.svg-stage svg { width: 100%; height: auto; display: block; }
+
+/* fallback shape styling - ensures strokes are visible */
+.svg-stage .svg-anim-shape {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+  stroke: #0b1226;
+  fill: none;
+}
+
+/* quick debug outline so you can see container bounds */
+.svg-stage.debug-visible { outline: 1px dashed rgba(0,0,0,0.08); }
+
+/* reduced-motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  .svg-stage { transition: none !important; opacity: 1 !important; transform: none !important; }
+  .svg-stage .svg-anim-shape { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
+}
